@@ -454,6 +454,7 @@
     .calc-inputs-col {
       padding: 3rem;
       border-bottom: 1px solid var(--line);
+      min-width: 0;
     }
     @media (min-width: 768px) {
       .calc-inputs-col { border-bottom: none; border-right: 1px solid var(--line); }
@@ -492,6 +493,7 @@
       padding: 3rem;
       background: linear-gradient(145deg, var(--bg-2) 0%, rgba(24,168,232,.04) 100%);
       display: flex; flex-direction: column; justify-content: space-between;
+      min-width: 0;
     }
     .calc-out-top { margin-bottom: 2rem; }
     .calc-out-eyebrow { font-size: .62rem; letter-spacing: .13em; color: var(--muted); text-transform: uppercase; font-family: var(--font-mono); margin-bottom: .5rem; }
@@ -506,11 +508,21 @@
       border-top: 1px solid var(--line); padding-top: 1.5rem;
       display: flex; flex-direction: column; gap: .9rem; margin-bottom: 1.75rem;
     }
-    .calc-metric { display: flex; justify-content: space-between; align-items: center; }
-    .cm-label { font-size: .84rem; color: var(--muted); }
-    .cm-val { font-family: var(--font-mono); font-size: .8rem; color: var(--text); font-weight: 500; }
+    .calc-metric { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .cm-label { font-size: .84rem; color: var(--muted); min-width: 0; }
+    .cm-val { font-family: var(--font-mono); font-size: .8rem; color: var(--text); font-weight: 500; white-space: nowrap; flex-shrink: 0; }
 
     .calc-note { font-size: .68rem; color: var(--muted-2); line-height: 1.65; margin-bottom: 1.75rem; }
+
+    /* Calculator — mobile */
+    @media (max-width: 600px) {
+      .calc-inputs-col, .calc-output-col { padding: 1.75rem 1.4rem; }
+      .calc-out-big { font-size: clamp(2.4rem, 11vw, 3rem); }
+      .calc-intro { margin-bottom: 1.75rem; }
+      .slider-group { margin-bottom: 1.6rem; }
+      .calc-output-col .btn { white-space: normal; text-align: center; line-height: 1.35; }
+      .cm-label { font-size: .8rem; }
+    }
 
     /* ═══════════════════════════════════════════
        PRODUCT
@@ -860,6 +872,44 @@
     .cookie-text a { color: var(--accent); }
     .cookie-btns { display: flex; gap: .6rem; flex-shrink: 0; }
     .cookie-btns .btn { padding: .5rem 1.1rem; font-size: .78rem; }
+
+    /* ═══════════════════════════════════════════
+       GLOBAL MOBILE OPTIMISATION
+    ═══════════════════════════════════════════ */
+    @media (max-width: 600px) {
+      /* Tighter vertical rhythm — less wasted scroll */
+      .section        { padding: 4.25rem 0; }
+      #hero           { padding: calc(var(--nav-h) + 2.5rem) 0 3.5rem; min-height: auto; }
+      #cta-band       { padding: 5rem 0; }
+      .section-hdr    { margin-bottom: 2.5rem; }
+      .container      { padding: 0 1.25rem; }
+
+      /* Headings sit better at small sizes */
+      .section-title  { font-size: clamp(1.7rem, 7vw, 2.3rem); }
+      .hero-sub       { font-size: 1rem; }
+      .section-sub    { font-size: .95rem; }
+
+      /* Full-width CTAs are easier to tap */
+      .hero-ctas      { flex-direction: column; align-items: stretch; }
+      .hero-ctas .btn { width: 100%; }
+      .cta-actions    { flex-direction: column; align-items: stretch; }
+      .cta-actions .btn { width: 100%; }
+      .how-ctas       { flex-direction: column; align-items: stretch; }
+      .how-ctas .btn  { width: 100%; }
+
+      /* Comfortable tap targets (>=44px) */
+      .cookie-banner   { flex-direction: column; align-items: stretch; gap: .85rem; padding: 1.1rem 1.25rem; }
+      .cookie-btns     { width: 100%; }
+      .cookie-btns .btn { flex: 1; padding: .75rem 1rem; min-height: 44px; font-size: .82rem; }
+
+      /* Footer breathes */
+      #footer         { padding: 2.75rem 0; }
+    }
+
+    /* Prevent iOS auto-zoom on focus (inputs must be >=16px) */
+    @media (max-width: 600px) {
+      .chat-input-field { font-size: 16px; }
+    }
   </style>
 </head>
 <body>
